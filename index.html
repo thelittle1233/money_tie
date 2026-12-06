@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Money Mind — track what you spend, see where it goes, and get clear budgeting insights." />
+    <title>Money Mind — Spend with intention</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312211c'/%3E%3Cpath d='M18 44V22l14 12 14-12v22' stroke='%238fd6bb' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">M</span>
+          <div class="brand-text">
+            <strong>Money Mind</strong>
+            <span>Spend with intention</span>
+          </div>
+        </div>
+
+        <nav class="nav" id="nav" aria-label="Sections">
+          <button class="nav-item active" data-view="overview">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" /><rect x="13.5" y="3.5" width="7" height="7" rx="2" /><rect x="3.5" y="13.5" width="7" height="7" rx="2" /><rect x="13.5" y="13.5" width="7" height="7" rx="2" /></svg>
+            <span>Overview</span>
+          </button>
+          <button class="nav-item" data-view="expenses">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" /></svg>
+            <span>Expenses</span>
+          </button>
+          <button class="nav-item" data-view="budgets">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r="1" fill="currentColor" /></svg>
+            <span>Budgets</span>
+          </button>
+          <button class="nav-item" data-view="insights">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 16.5l5-6 4 3.5 6.5-8" /><path d="M14.5 6h4.5v4.5" /></svg>
+            <span>Insights</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-foot">
+          <p class="mp-label">Viewing month</p>
+          <div class="month-picker">
+            <button class="mp-btn" id="prevMonth" aria-label="Previous month">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" /></svg>
+            </button>
+            <span class="mp-value" id="monthLabel">—</span>
+            <button class="mp-btn" id="nextMonth" aria-label="Next month">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5" /></svg>
+            </button>
+          </div>
+          <p class="mp-hint">Saved in this browser</p>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="pageEyebrow">Overview</p>
+            <h1 id="pageTitle">Your money at a glance</h1>
+          </div>
+          <button class="btn primary" id="addBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            Add expense
+          </button>
+        </header>
+
+        <div class="view" id="view"></div>
+      </main>
+    </div>
+
+    <div class="survey" id="survey" aria-hidden="true" hidden>
+      <div class="survey-card">
+        <div class="survey-head">
+          <span class="survey-brand"><span class="brand-mark">M</span> Money Mind</span>
+          <span class="survey-progress" id="surveyProgress">Question 1 of 5</span>
+        </div>
+        <div class="survey-track"><span class="survey-fill" id="surveyFill"></span></div>
+
+        <section class="survey-step active" data-key="persona">
+          <p class="survey-kicker">A quick hello</p>
+          <h2>What best describes you?</h2>
+          <p class="survey-sub">Five short questions so your budgets start somewhere sensible. Everything can be changed later.</p>
+          <div class="survey-options" role="radiogroup" aria-label="What best describes you?">
+            <button type="button" class="survey-option" role="radio" aria-checked="false" data-q="persona" data-value="student">
+              <span class="opt-title">Student</span><span class="opt-note">College, coaching or just starting out</span>
+            </button>
+            <button type="button" class="survey-option" role="radio" aria-checked="false" data-q="persona" data-value="salaried">
+              <span class="opt-title">Salaried</span><span class="opt-note">A regular monthly paycheque</span>
+            </button>
+            <button type="button" class="survey-option" role="radio" aria-checked="false" data-q="persona" data-value="self">
+              <span class="opt-title">Self-employed</span><span class="opt-note">Freelance, business or gig work</span>
+            </button>
+            <button type="button" class="survey-option" role="radio" aria-checked="false" data-q="persona" data-value="home">
+              <span class="opt-title">Home &amp; family</span><span class="opt-note">Running a household</span>
+            </button>
+            <button type="button" class="survey-option" role="radio" aria-checked="false" data-q="persona" data-value="other">
+              <span class="opt-title">Something else</span><span class="opt-note">Between roles or building a thing</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="survey-step" data-key="income">
+          <p class="survey-kicker">Money in</p>
+          <h2>What do you earn in a month?</h2>
+          <p class="survey-sub">Roughly is fine — it only sets the size of your starting budget.</p>
+          <div class="survey-options" role="radiogroup" aria-label="Monthly income">
+            <button type="button" class="survey-option" role="radio" aria-checked="false" data-q="income" data-value="under-15k">
+              <span class="opt-title">Under ₹15,000</span>
+            </button>
+            <button type="button" class="survey-option" role="radio" aria-checked="false" data-q="income" data-value="15k-30k">
+              <span class="opt-title">₹15,000 – ₹30,000</span>
+            </button>
+            <button type="button" class="survey-option" role="radio" aria-checked="false" data-q="income" data-value="30k-60k">
+              <span class="opt-title">₹30,000 – ₹60,000</span>
+            </button>
+            <button type="button" class="survey-option" role="radio" aria-checked="false" data-q="income" data-value="60k-1l">
+              <span class="opt-title">₹60,000 – ₹1,00,000</span>
+            </button>
+            <button type="button" class="survey-option" role="radio" aria-checked="false" data-q="income" data-value="above-1l">
+              <span class="opt-title">Above ₹1,00,000</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="survey-step" data-key="worry">
+          <p class="survey-kicker">The tricky bit</p>
+          <h2>Where does money slip away?</h2>
+          <p class="survey-sub">We’ll give this category a slightly tighter leash to start with.</p>
+          <div class="survey-options" role="radiogroup" aria-label="Where money slips away">
+            <button type="button" class="survey-option" role="radio" aria-checked="false" data-q="worry" data-value="food">
+              <span class="opt-title">Food &amp; eating out</span><span class="opt-note">Swiggy, chai, dinners</span>
+            </button>
+            <button type="button" class="survey-option" role="radio" aria-checked="false" data-q="worry" data-value="shopping">
+              <span class="opt-title">Shopping</span><span class="opt-note">Sales, gadgets, clothes</span>
+            </button>
+            <button type="button" class="survey-option" role="radio" aria-checked="false" data-q="worry" data-value="bills">
+              <span class="opt-title">Bills &amp; rent</span><span class="opt-note">The fixed ones that stack up</span>
+            </button>
+            <button type="button" class="survey-option" role="radio" aria-checked="false" data-q="worry" data-value="transport">
+              <span class="opt-title">Transport</span><span class="opt-note">Cabs, fuel, travel</span>
+            </button>
+            <button type="button" class="survey-option" role="radio" aria-checked="false" data-q="worry" data-value="fun">
+              <span class="opt-title">Fun &amp; subscriptions</span><span class="opt-note">Nights out, streaming, games</span>
+            </button>
+            <button type="button" class="survey-option" role="radio" aria-checked="false" data-q="worry" data-value="other">
+              <span class="opt-title">No idea yet</span><span class="opt-note">That’s what the app is for</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="survey-step" data-key="payment">
+          <p class="survey-kicker">Everyday habits</p>
+          <h2>How do you usually pay?</h2>
+          <p class="survey-sub">Just so the app knows what day-to-day spending looks like for you.</p>
+          <div class="survey-options" role="radiogroup" aria-label="How you usually pay">
+            <button type="button" class="survey-option" role="radio" aria-checked="false" data-q="payment" data-value="upi">
+              <span class="opt-title">Mostly UPI</span><span class="opt-note">PhonePe, GPay, Paytm</span>
+            </button>
+            <button type="button" class="survey-option" role="radio" aria-checked="false" data-q="payment" data-value="card">
+              <span class="opt-title">Mostly cards</span><span class="opt-note">Debit or credit</span>
+            </button>
+            <button type="button" class="survey-option" role="radio" aria-checked="false" data-q="payment" data-value="cash">
+              <span class="opt-title">Mostly cash</span>
+            </button>
+            <button type="button" class="survey-option" role="radio" aria-checked="false" data-q="payment" data-value="mix">
+              <span class="opt-title">A mix of everything</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="survey-step" data-key="goal">
+          <p class="survey-kicker">Last one</p>
+          <h2>What do you want most?</h2>
+          <p class="survey-sub">This is the thing Money Mind will nudge you toward.</p>
+          <div class="survey-options" role="radiogroup" aria-label="What you want most">
+            <button type="button" class="survey-option" role="radio" aria-checked="false" data-q="goal" data-value="budget">
+              <span class="opt-title">Stay under budget</span><span class="opt-note">Know before I overspend</span>
+            </button>
+            <button type="button" class="survey-option" role="radio" aria-checked="false" data-q="goal" data-value="save">
+              <span class="opt-title">Save more each month</span><span class="opt-note">Keep something aside</span>
+            </button>
+            <button type="button" class="survey-option" role="radio" aria-checked="false" data-q="goal" data-value="see">
+              <span class="opt-title">See where it all goes</span><span class="opt-note">Clarity first</span>
+            </button>
+            <button type="button" class="survey-option" role="radio" aria-checked="false" data-q="goal" data-value="habit">
+              <span class="opt-title">Build a tracking habit</span><span class="opt-note">Log it and stick with it</span>
+            </button>
+          </div>
+        </section>
+
+        <div class="survey-actions">
+          <div class="survey-nav">
+            <button class="btn ghost" id="surveyBack" type="button" disabled>Back</button>
+            <button class="survey-skip" id="surveySkip" type="button">Skip setup</button>
+          </div>
+          <button class="btn primary" id="surveyNext" type="button" disabled>Continue</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="modal" aria-hidden="true">
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-head">
+          <h2 id="modalTitle">Add expense</h2>
+          <button class="icon-btn" data-close aria-label="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+        <form class="expense-form" id="expenseForm" autocomplete="off">
+          <label class="field">
+            <span>What did you spend on?</span>
+            <input name="title" maxlength="60" required placeholder="Coffee &amp; pastry" />
+          </label>
+          <div class="two">
+            <label class="field">
+              <span>Amount</span>
+              <input name="amount" type="number" min="0.01" step="0.01" required placeholder="0.00" />
+            </label>
+            <label class="field">
+              <span>Date</span>
+              <input name="date" type="date" required />
+            </label>
+          </div>
+          <label class="field">
+            <span>Category</span>
+            <select name="category" id="catSelect"></select>
+          </label>
+          <label class="field">
+            <span>Note <em>(optional)</em></span>
+            <input name="note" maxlength="80" placeholder="Split with Alex" />
+          </label>
+          <div class="form-actions">
+            <button type="button" class="btn ghost" data-close>Cancel</button>
+            <button type="submit" class="btn primary" id="saveBtn">Add expense</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
